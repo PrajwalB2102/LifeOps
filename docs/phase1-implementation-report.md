@@ -8,6 +8,7 @@
 | File | Purpose |
 |---|---|
 | `supabase/migrations/20261107053259_labya_phase1_foundation.sql` | Additive Phase 1 schema, safe RLS policy correction, server-only audit/XP/achievement functions and triggers. |
+| `supabase/migrations/20261107060110_labya_phase1_access_hardening.sql` | Explicit least-privilege Data API grants; revokes all new-table access from `anon`. |
 | `supabase/functions/_shared/http.ts` | Shared JWT validation, structured JSON logging, error response, CORS, and rate-limit contract. |
 | `supabase/functions/xp-awarder/index.ts` | Authenticated, state-validated, idempotent XP replay/repair endpoint. |
 | `supabase/functions/achievement-awarder/index.ts` | Authenticated award evaluator; returns only the caller's grants. |
@@ -37,6 +38,7 @@
 - `audit_logs`, `user_stats`, `xp_events`, `user_achievements`: own-row `SELECT` only.
 - `achievements`: authenticated users may select active definitions only.
 - No client policies permit direct audit, XP, stats, or achievement grant writes.
+- Both migrations explicitly revoke all Phase 1 table privileges from `anon`; `authenticated` receives only own-preference CRUD and read-only access to derived tables.
 
 ### Soft-delete policy repair
 
